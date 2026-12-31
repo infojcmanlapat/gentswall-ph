@@ -1,0 +1,57 @@
+{
+  "brand": "The Man She Chooses",
+  "tagline": "A Guide to Purpose, Discipline & Presence",
+  "author": "Jay Salgado",
+  "origin": "https://gentswallph.ninthlanecreatives.com",
+  "base": "",
+  "description": "The Man She Chooses: a premium ebook library for Filipino men on purpose, discipline and presence, by Jay Salgado.",
+  "catalog_status": "placeholder",
+  "catalog_note": "Placeholder catalog: the 80 ebooks, covers and the 8 pillar names will be synced from Google Drive.",
+  "currency": "USD",
+  "currency_symbol": "$",
+  "launch_pricing": true,
+  "form_endpoint": "https://gentswall-orders.netlify.app/",
+  "order_form_name": "gentswall-order",
+  "newsletter_form_name": "gentswall-newsletter",
+  "contact_email": "",
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "tiktok": ""
+  },
+  "intro_video_url": "",
+  "blog_posts": [],
+  "payment_methods": [
+    {
+      "id": "gcash",
+      "label": "GCash",
+      "qr_image": "/img/gcash-qr.jpg",
+      "note": "Transfer fees may apply.",
+      "account_name": ""
+    },
+    {
+      "id": "maya",
+      "label": "Maya",
+      "qr_image": "/img/maya-qr.jpg",
+      "note": "Transfer fees may apply.",
+      "account_name": ""
+    },
+    {
+      "id": "bpi",
+      "label": "BPI",
+      "qr_image": "/img/bpi-qr.png",
+      "note": "Transfer fees may apply.",
+      "account_name": ""
+    },
+    {
+      "id": "paypal",
+      "label": "PayPal",
+      "qr_image": "/img/paypal-qr.png",
+      "note": "Scan with the PayPal app. Good for buyers outside the Philippines.",
+      "account_name": "",
+      "open_url": "https://www.paypal.com/qrcodes/p2pqrc/JNJULPV8A9B8J",
+      "open_label": "Open in PayPal"
+    }
+  ]
+}

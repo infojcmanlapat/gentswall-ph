@@ -546,3 +546,71 @@
 
   badge();
 })();
+
+/* Featured ebooks carousel: arrows, dots, keyboard; touch swipe and scroll-snap are native. No autoplay. */
+(function(){
+  var roots = document.querySelectorAll('[data-carousel]');
+  Array.prototype.forEach.call(roots, function(root){
+    var track = root.querySelector('[data-carousel-track]');
+    var prev = root.querySelector('[data-carousel-prev]');
+    var next = root.querySelector('[data-carousel-next]');
+    var dotsBox = root.querySelector('[data-carousel-dots]');
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.carousel-slide'));
+    if(!slides.length) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function firstVisibleIndex(){
+      var tl = track.getBoundingClientRect().left;
+      for(var i = 0; i < slides.length; i++){ if(slides[i].getBoundingClientRect().right > tl + 5) return i; }
+      return 0;
+    }
+    function step(){
+      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      return slides[0].getBoundingClientRect().width + gap;
+    }
+    function perView(){ return Math.max(1, Math.round(track.clientWidth / step())); }
+    function maxScroll(){ return Math.max(0, track.scrollWidth - track.clientWidth); }
+    function pages(){ return Math.max(1, Math.ceil((slides.length - perView()) / perView()) + 1); }
+    function currentPage(){
+      if(track.scrollLeft >= maxScroll() - 2) return pages() - 1;
+      return Math.min(pages() - 1, Math.round(track.scrollLeft / (step() * perView())));
+    }
+    function goTo(page){
+      page = Math.max(0, Math.min(pages() - 1, page));
+      var left = page === pages() - 1 ? maxScroll() : page * step() * perView();
+      track.scrollTo({ left: left, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function renderDots(){
+      var n = pages();
+      if(dotsBox.children.length !== n){
+        dotsBox.innerHTML = '';
+        for(var i = 0; i < n; i++){
+          var d = document.createElement('button');
+          d.type = 'button'; d.className = 'carousel-dot';
+          d.setAttribute('aria-label', 'Go to slide group ' + (i + 1) + ' of ' + n);
+          d.setAttribute('aria-controls', track.id);
+          (function(idx){ d.addEventListener('click', function(){ goTo(idx); }); })(i);
+          dotsBox.appendChild(d);
+        }
+      }
+      var cur = currentPage();
+      Array.prototype.forEach.call(dotsBox.children, function(d, i){ d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+      var st = root.querySelector('[data-carousel-status]');
+      if(st) st.textContent = (firstVisibleIndex() + 1) + ' / ' + slides.length;
+      if(prev) prev.disabled = track.scrollLeft <= 2;
+      if(next) next.disabled = track.scrollLeft >= maxScroll() - 2;
+    }
+    if(prev) prev.addEventListener('click', function(){ goTo(currentPage() - 1); });
+    if(next) next.addEventListener('click', function(){ goTo(currentPage() + 1); });
+    track.addEventListener('keydown', function(e){
+      if(e.target !== track) return;
+      if(e.key === 'ArrowRight'){ e.preventDefault(); goTo(currentPage() + 1); }
+      else if(e.key === 'ArrowLeft'){ e.preventDefault(); goTo(currentPage() - 1); }
+      else if(e.key === 'Home'){ e.preventDefault(); goTo(0); }
+      else if(e.key === 'End'){ e.preventDefault(); goTo(pages() - 1); }
+    });
+    var raf = null;
+    track.addEventListener('scroll', function(){ if(raf) return; raf = requestAnimationFrame(function(){ raf = null; renderDots(); }); }, { passive: true });
+    window.addEventListener('resize', renderDots);
+    renderDots();
+  });
+})();
